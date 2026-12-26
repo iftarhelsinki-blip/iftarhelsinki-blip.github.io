@@ -67,4 +67,25 @@
       g.replaceWith(f);
     });
   });
+  // Davetiye bölümü: paylaş ve bağlantıyı kopyala
+  var abs = function (el) { return new URL(el.getAttribute("data-url"), location.href).href; };
+  doc.querySelectorAll("[data-share]").forEach(function (a) {
+    var url = abs(a), text = a.getAttribute("data-text");
+    a.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url);
+    a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", function (ev) {
+      if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) {
+        ev.preventDefault(); navigator.share({ text: text, url: url }).catch(function () {});
+      }
+    });
+  });
+  doc.querySelectorAll("[data-copy]").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var url = abs(a), ok = a.getAttribute("data-ok"), old = a.textContent;
+      var done = function () { a.textContent = ok; setTimeout(function () { a.textContent = old; }, 2000); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(url).then(done, done); }
+      else { var t = doc.createElement("textarea"); t.value = url; t.style.cssText = "position:fixed;opacity:0"; doc.body.appendChild(t); t.select(); try { doc.execCommand("copy"); } catch (e) {} doc.body.removeChild(t); done(); }
+    });
+  });
 })();

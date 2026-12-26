@@ -88,4 +88,14 @@
       else { var t = doc.createElement("textarea"); t.value = url; t.style.cssText = "position:fixed;opacity:0"; doc.body.appendChild(t); t.select(); try { doc.execCommand("copy"); } catch (e) {} doc.body.removeChild(t); done(); }
     });
   });
+  // Konuk yorumları: ok düğmeleriyle yana kaydır
+  doc.querySelectorAll(".qscroll").forEach(function (w) {
+    var row = w.querySelector(".qgrid"), prev = w.querySelector(".prev"), next = w.querySelector(".next");
+    if (!row || !prev || !next) return;
+    var step = function () { var c = row.querySelector(".qcard"); return c ? c.getBoundingClientRect().width + 18 : 300; };
+    var upd = function () { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; };
+    prev.addEventListener("click", function () { row.scrollBy({ left: -step(), behavior: "smooth" }); });
+    next.addEventListener("click", function () { row.scrollBy({ left: step(), behavior: "smooth" }); });
+    row.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
+  });
 })();

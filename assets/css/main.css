@@ -90,8 +90,8 @@ p{margin:0 0 1em}
 
 /* Sayılar ve akan selamlar */
 .marquee{overflow:hidden;background:var(--night);color:var(--pale);padding:18px 0;white-space:nowrap}
-.marquee .track{display:inline-flex;gap:28px;animation:marq 46s linear infinite;will-change:transform}
-.marquee span{font:500 clamp(1.5rem,3.5vw,2.4rem) var(--serif)}
+.marquee .track{display:inline-flex;gap:28px;animation:marq var(--dur,60s) linear infinite;will-change:transform}
+.marquee span{font:500 clamp(1.5rem,3.5vw,2.4rem) var(--serif);unicode-bidi:isolate}
 .marquee i{color:var(--saffron);font-style:normal;align-self:center}
 @keyframes marq{to{transform:translateX(-25%)}}
 
@@ -203,6 +203,16 @@ details p{margin:0;padding:0 1.3em 1.2em;color:var(--muted);animation:dd .45s va
 @keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
 
+/* Sayılarla İftar Helsinki */
+.numbers{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--teal),var(--night));color:var(--pale);padding:clamp(52px,7vw,92px) 0}
+.numbers-ring{position:absolute;left:-140px;top:50%;width:520px;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;border:1.5px solid rgba(221,236,238,.25);box-shadow:0 0 0 70px rgba(221,236,238,.05),0 0 0 140px rgba(221,236,238,.035);pointer-events:none}
+.numbers .wrap{position:relative}
+.numbers h2{color:#fff;text-align:center;margin-bottom:1.4em}
+.numbers ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px}
+.numbers li{text-align:center}
+.numbers b{display:block;font:700 clamp(2.8rem,6.4vw,5rem)/1 var(--serif);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.numbers b::after{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--saffron);margin:.35em auto .45em}
+.numbers span{font-size:1.1rem;font-weight:600;letter-spacing:.02em}
 /* Form kapısı, listeler, alt bilgi */
 .gate{background:#fff;border:1px dashed var(--mauve);border-radius:var(--r);padding:24px}
 .gate p{margin:0 0 1em}.gate p:last-child{margin:0}

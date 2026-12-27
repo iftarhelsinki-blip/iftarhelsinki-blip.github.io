@@ -110,7 +110,7 @@
     var visible = function () { return links.filter(function (a) { return a.offsetParent !== null; }); };
     var show = function (i) {
       var v = visible(); cur = (i + v.length) % v.length;
-      img.src = v[cur].href; img.alt = v[cur].querySelector("img").alt; cap.textContent = img.alt + "  ·  " + (cur + 1) + "/" + v.length;
+      img.src = v[cur].href; img.alt = v[cur].querySelector("img").alt; cap.textContent = img.alt + "  ·  " + (cur + 1) + "/" + v.length + (set.dataset.credit ? "  ·  " + set.dataset.credit : "");
     };
     var close = function () { box.classList.remove("on"); doc.removeEventListener("keydown", key); doc.body.style.overflow = ""; };
     var key = function (e) { if (e.key === "Escape") close(); else if (e.key === "ArrowRight") show(cur + 1); else if (e.key === "ArrowLeft") show(cur - 1); };

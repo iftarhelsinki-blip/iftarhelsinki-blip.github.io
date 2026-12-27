@@ -375,3 +375,5 @@ a.tile:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(1
 .videos .qnav:hover{background:#fff}
 @media (max-width:760px){.vmain{margin-top:22px}}
 .pscroll .qgrid{scroll-padding-left:16px}.vscroll .qgrid{scroll-padding-left:14px}
+
+.photo-credit{margin:.9rem 0 0;font-size:.85rem;color:var(--muted);letter-spacing:.01em}

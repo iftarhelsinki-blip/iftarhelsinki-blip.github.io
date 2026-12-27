@@ -98,4 +98,45 @@
     next.addEventListener("click", function () { row.scrollBy({ left: step(), behavior: "smooth" }); });
     row.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
   });
+  // Galeri: daha fazla göster ve büyük görüntüleyici
+  doc.querySelectorAll("[data-more]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var g = b.closest(".sec").querySelector(".gal"), open = g.classList.toggle("open");
+      b.textContent = open ? b.dataset.less : b.dataset.all;
+    });
+  });
+  doc.querySelectorAll("[data-lbset]").forEach(function (set) {
+    var links = [].slice.call(set.querySelectorAll("[data-lb]")), cur = 0, box = null, img, cap;
+    var visible = function () { return links.filter(function (a) { return a.offsetParent !== null; }); };
+    var show = function (i) {
+      var v = visible(); cur = (i + v.length) % v.length;
+      img.src = v[cur].href; img.alt = v[cur].querySelector("img").alt; cap.textContent = img.alt + "  ·  " + (cur + 1) + "/" + v.length;
+    };
+    var close = function () { box.classList.remove("on"); doc.removeEventListener("keydown", key); doc.body.style.overflow = ""; };
+    var key = function (e) { if (e.key === "Escape") close(); else if (e.key === "ArrowRight") show(cur + 1); else if (e.key === "ArrowLeft") show(cur - 1); };
+    var build = function () {
+      box = doc.createElement("div"); box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+      box.innerHTML = '<button class="x" type="button" aria-label="' + set.dataset.close + '">×</button><button class="p" type="button" aria-label="' + set.dataset.prev + '">←</button><img alt=""><button class="n" type="button" aria-label="' + set.dataset.next + '">→</button><p class="c"></p>';
+      doc.body.appendChild(box); img = box.querySelector("img"); cap = box.querySelector(".c");
+      box.querySelector(".x").onclick = close; box.querySelector(".p").onclick = function () { show(cur - 1); }; box.querySelector(".n").onclick = function () { show(cur + 1); };
+      box.addEventListener("click", function (e) { if (e.target === box) close(); });
+      var sx = 0; box.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener("touchend", function (e) { var d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
+    };
+    set.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-lb]"); if (!a) return; e.preventDefault();
+      if (!box) build();
+      show(visible().indexOf(a)); box.classList.add("on"); doc.body.style.overflow = "hidden"; doc.addEventListener("keydown", key); box.querySelector(".x").focus();
+    });
+  });
+
+  // Videolar: YouTube yalnızca oynat'a basılınca yüklenir
+  doc.querySelectorAll(".vcard[data-yt]").forEach(function (c) {
+    c.querySelector(".vbtn").addEventListener("click", function () {
+      var f = doc.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + c.dataset.yt + "?autoplay=1&rel=0";
+      f.title = c.dataset.title || ""; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+      c.innerHTML = ""; c.appendChild(f);
+    });
+  });
 })();

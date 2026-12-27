@@ -92,7 +92,7 @@
   doc.querySelectorAll(".qscroll").forEach(function (w) {
     var row = w.querySelector(".qgrid"), prev = w.querySelector(".prev"), next = w.querySelector(".next");
     if (!row || !prev || !next) return;
-    var step = function () { var c = row.querySelector(".qcard"); return c ? c.getBoundingClientRect().width + 18 : 300; };
+    var step = function () { var c = row.firstElementChild; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(row).columnGap) || 14) : 300; };
     var upd = function () { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; };
     prev.addEventListener("click", function () { row.scrollBy({ left: -step(), behavior: "smooth" }); });
     next.addEventListener("click", function () { row.scrollBy({ left: step(), behavior: "smooth" }); });
@@ -130,13 +130,15 @@
     });
   });
 
-  // Videolar: YouTube yalnızca oynat'a basılınca yüklenir
+  // Videolar: YouTube yalnızca oynat'a basılınca yüklenir. Küçük kapağa basınca video büyük oynatıcıda açılır.
+  var vmain = doc.querySelector(".vmain");
   doc.querySelectorAll(".vcard[data-yt]").forEach(function (c) {
     c.querySelector(".vbtn").addEventListener("click", function () {
-      var f = doc.createElement("iframe");
+      var t = vmain || c, f = doc.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + c.dataset.yt + "?autoplay=1&rel=0";
       f.title = c.dataset.title || ""; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
-      c.innerHTML = ""; c.appendChild(f);
+      t.innerHTML = ""; t.appendChild(f);
+      if (t !== c) t.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   });
 })();

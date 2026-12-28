@@ -377,3 +377,20 @@ a.tile:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(1
 .pscroll .qgrid{scroll-padding-left:16px}.vscroll .qgrid{scroll-padding-left:14px}
 
 .photo-credit{margin:.9rem 0 0;font-size:.85rem;color:var(--muted);letter-spacing:.01em}
+
+
+/* Ramazan sayfası */
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;margin-top:1.6rem}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.rcard:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(23,62,69,.12)}
+.rpic{aspect-ratio:4/3;background:var(--pale);overflow:hidden}
+.rpic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.rcard:hover .rpic img{transform:scale(1.05)}
+.rnoimg{width:100%;height:100%;background:radial-gradient(circle at 50% 50%,var(--light) 0 8%,transparent 8.5%),repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.55) 0 2px,transparent 2px 34px),linear-gradient(135deg,var(--pale),var(--light))}
+.rbody{padding:1.2rem 1.3rem 1.4rem}
+.rbody h3{margin:0 0 .5rem;font-size:1.2rem}
+.rbody p{margin:.5rem 0 0;color:var(--muted);line-height:1.6;font-size:.98rem}
+.rn1{grid-template-columns:minmax(0,760px)}
+@media (min-width:900px){.rn1 .rcard{flex-direction:row}.rn1 .rpic{flex:0 0 46%;aspect-ratio:auto}}
+@media (min-width:1000px){.rn4{grid-template-columns:repeat(4,1fr)}.rn3{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:640px) and (max-width:999px){.rn4,.rn3{grid-template-columns:repeat(2,1fr)}}

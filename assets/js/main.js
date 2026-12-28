@@ -132,10 +132,10 @@
 
   // Videolar: YouTube yalnızca oynat'a basılınca yüklenir. Küçük kapağa basınca video büyük oynatıcıda açılır.
   var vmain = doc.querySelector(".vmain");
-  doc.querySelectorAll(".vcard[data-yt]").forEach(function (c) {
+  doc.querySelectorAll(".vcard[data-yt],.vcard[data-drive]").forEach(function (c) {
     c.querySelector(".vbtn").addEventListener("click", function () {
       var t = vmain || c, f = doc.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + c.dataset.yt + "?autoplay=1&rel=0";
+      f.src = c.dataset.drive ? "https://drive.google.com/file/d/" + c.dataset.drive + "/preview" : "https://www.youtube-nocookie.com/embed/" + c.dataset.yt + "?autoplay=1&rel=0";
       f.title = c.dataset.title || ""; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
       t.innerHTML = ""; t.appendChild(f);
       if (t !== c) t.scrollIntoView({ behavior: "smooth", block: "center" });

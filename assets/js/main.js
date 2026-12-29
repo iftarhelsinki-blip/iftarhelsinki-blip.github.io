@@ -138,6 +138,7 @@
       f.src = c.dataset.drive ? "https://drive.google.com/file/d/" + c.dataset.drive + "/preview" : "https://www.youtube-nocookie.com/embed/" + c.dataset.yt + "?autoplay=1&rel=0";
       f.title = c.dataset.title || ""; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
       t.innerHTML = ""; t.appendChild(f);
+      if (c.dataset.drive) { var sh = doc.createElement("span"); sh.className = "dshield"; sh.setAttribute("aria-hidden", "true"); t.appendChild(sh); }
       if (t !== c) t.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   });

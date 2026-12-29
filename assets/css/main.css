@@ -394,3 +394,8 @@ a.tile:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(1
 @media (min-width:900px){.rn1 .rcard{flex-direction:row}.rn1 .rpic{flex:0 0 46%;aspect-ratio:auto}}
 @media (min-width:1000px){.rn4{grid-template-columns:repeat(4,1fr)}.rn3{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:640px) and (max-width:999px){.rn4,.rn3{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.rn5{grid-template-columns:repeat(6,1fr)}.rn5 .rcard{grid-column:span 2}.rn5 .rcard:nth-child(n+4){grid-column:span 3}.rn5 .rcard:nth-child(n+4){flex-direction:row;align-items:stretch}.rn5 .rcard:nth-child(n+4) .rpic{flex:0 0 46%;aspect-ratio:4/3}.rn5 .rcard:nth-child(n+4) .rbody{align-self:center}}
+@media (min-width:640px) and (max-width:999px){.rn5{grid-template-columns:repeat(2,1fr)}}
+
+/* Drive oynatıcısının üstteki 'Drive'da aç' bağlantılarını tıklanmaz yapar */
+.vcard .dshield{position:absolute;left:0;right:0;top:0;height:clamp(44px,10%,64px);z-index:5;background:transparent}

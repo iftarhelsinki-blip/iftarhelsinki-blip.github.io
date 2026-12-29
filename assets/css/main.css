@@ -399,3 +399,16 @@ a.tile:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(1
 
 /* Drive oynatıcısının üstteki 'Drive'da aç' bağlantılarını tıklanmaz yapar */
 .vcard .dshield{position:absolute;left:0;right:0;top:0;height:clamp(44px,10%,64px);z-index:5;background:transparent}
+
+/* Ramazan: değerler listesi ve yan yana iki bölüm */
+.vlist{list-style:none;margin:1.4rem 0 0;padding:0;max-width:920px}
+.vlist li{display:flex;gap:1.4rem;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.vlist li:last-child{border-bottom:0}
+.vthumb{flex:0 0 96px;width:96px;height:96px;border-radius:20px;object-fit:cover;box-shadow:0 6px 16px rgba(23,62,69,.14)}
+.vlist h3{margin:0 0 .3rem;font-size:1.2rem}
+.vlist p{margin:0;color:var(--muted);line-height:1.6;max-width:62ch}
+@media (max-width:640px){.vlist li{gap:1rem}.vthumb{flex-basis:72px;width:72px;height:72px;border-radius:16px}}
+.rpair{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:stretch}
+.rpair>div{display:flex;flex-direction:column}.rpair .rcards{flex:1}
+.rpair .rcards{grid-template-columns:1fr}
+@media (max-width:899px){.rpair{grid-template-columns:1fr;gap:3rem}}

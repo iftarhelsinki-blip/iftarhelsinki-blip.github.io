@@ -412,3 +412,5 @@ a.tile:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(1
 .rpair>div{display:flex;flex-direction:column}.rpair .rcards{flex:1}
 .rpair .rcards{grid-template-columns:1fr}
 @media (max-width:899px){.rpair{grid-template-columns:1fr;gap:3rem}}
+
+.parts h3{font-size:1.05rem;margin:1.4em 0 .4em}.parts h3:first-of-type{margin-top:.8em}

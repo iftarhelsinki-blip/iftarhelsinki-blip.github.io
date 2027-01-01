@@ -416,5 +416,26 @@ a.tile:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(1
 
 .parts h3{font-size:1.05rem;margin:1.4em 0 .4em}.parts h3:first-of-type{margin-top:.8em}
 
-/* Ana sayfa "Ramazan nedir?" görseli */
-.rb-art{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+/* Ana sayfa: geçmiş yıl düğmeleri */
+.past-years{margin:1.4em 0 0}
+.past-years a{color:var(--teal);background:#fff}
+.past-years a:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* Ana sayfa "Ramazan nedir?": dönen değer halkası */
+.vorbit{--r:min(190px,31vw);position:relative;width:calc(var(--r)*2 + 120px);height:calc(var(--r)*2 + 130px);margin:0 auto}
+.vorbit::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed var(--teal);opacity:.3}
+.vo-core{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--night));display:grid;place-items:center}
+.vo-core svg{width:48px;height:48px;fill:#ffe9a8}
+.vorbit ul{list-style:none;margin:0;padding:0}
+.vorbit li{position:absolute;left:50%;top:50%;width:120px;margin:-34px 0 0 -60px;animation:vorb 48s linear infinite}
+.vorbit a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);text-align:center}
+.vo-ic{width:68px;height:68px;border-radius:50%;background:#fff;border:2px solid var(--teal);display:grid;place-items:center;box-shadow:0 8px 20px rgba(18,50,56,.16);transition:transform .3s var(--ease),background .3s}
+.vo-ic svg{width:36px;height:36px;fill:none;stroke:var(--teal);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.vorbit a:hover .vo-ic,.vorbit a:focus-visible .vo-ic{transform:scale(1.12);background:var(--teal)}
+.vorbit a:hover svg,.vorbit a:focus-visible svg{stroke:#fff}
+.vo-t{font-weight:700;font-size:.8rem;line-height:1.25}
+.vorbit:hover li,.vorbit:focus-within li{animation-play-state:paused}
+@keyframes vorb{from{transform:rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1))}to{transform:rotate(calc(var(--a) + 360deg)) translateY(calc(var(--r)*-1)) rotate(calc((var(--a) + 360deg)*-1))}}
+.vorbit li{transform:rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1))}
+@media (max-width:480px){.vorbit{--r:31vw;width:calc(var(--r)*2 + 96px)}.vorbit li{width:96px;margin-left:-48px}.vo-ic{width:56px;height:56px}.vo-ic svg{width:30px;height:30px}.vo-t{font-size:.72rem}}
+@media (prefers-reduced-motion:reduce){.vorbit li{animation:none}}

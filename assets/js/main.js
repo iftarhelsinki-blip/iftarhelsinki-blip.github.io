@@ -88,13 +88,51 @@
       else { var t = doc.createElement("textarea"); t.value = url; t.style.cssText = "position:fixed;opacity:0"; doc.body.appendChild(t); t.select(); try { doc.execCommand("copy"); } catch (e) {} doc.body.removeChild(t); done(); }
     });
   });
+  // Yorumlar ve video şeridi: kendiliğinden, kesintisiz yana akar. Üzerine gelince veya dokununca durur.
+  // Video tıklamaları aşağıda bağlandığı için kopyalar bu bloktan sonra da çalışır.
+  doc.querySelectorAll(".qscroll[data-flow]").forEach(function (w) {
+    var row = w.querySelector(".qgrid"), items = [].slice.call(row.children);
+    items.forEach(function (c) { c.classList.remove("reveal"); });
+    if (reduce || !items.length) return;
+    var copy = function () {
+      items.forEach(function (c) {
+        var k = c.cloneNode(true);
+        k.setAttribute("aria-hidden", "true");
+        k.querySelectorAll("button").forEach(function (b) { b.tabIndex = -1; });
+        row.appendChild(k);
+      });
+    };
+    copy();
+    var loop = function () { return row.children[items.length].offsetLeft - row.children[0].offsetLeft; };
+    var fill = function () { while (loop() > 0 && row.scrollWidth < loop() + row.clientWidth + 40) copy(); };
+    fill(); window.addEventListener("resize", fill);
+    w.classList.add("flow");
+    var pos = row.scrollLeft, last = 0, hover = false, focus = false, until = 0;
+    var hold = function () { until = Date.now() + 2500; };
+    w.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+    w.addEventListener("pointerleave", function () { hover = false; });
+    w.addEventListener("focusin", function (e) { focus = e.target.matches(":focus-visible"); });
+    w.addEventListener("focusout", function () { focus = false; });
+    ["touchstart", "touchmove", "touchend", "wheel", "click"].forEach(function (n) { w.addEventListener(n, hold, { passive: true }); });
+    var tick = function (t) {
+      var dt = last ? Math.min(t - last, 100) : 0, len = loop(); last = t; w.dataset.loop = len;
+      if (Math.abs(row.scrollLeft - pos) > 2) pos = row.scrollLeft;
+      if (!hover && !focus && Date.now() > until && len > 0) {
+        pos += dt * 0.035;
+        if (pos >= len) pos -= len;
+        row.scrollLeft = pos;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
   // Konuk yorumları: ok düğmeleriyle yana kaydır
   doc.querySelectorAll(".qscroll").forEach(function (w) {
     var row = w.querySelector(".qgrid"), prev = w.querySelector(".prev"), next = w.querySelector(".next");
     if (!row || !prev || !next) return;
     var step = function () { var c = row.firstElementChild; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(row).columnGap) || 14) : 300; };
-    var upd = function () { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; };
-    prev.addEventListener("click", function () { row.scrollBy({ left: -step(), behavior: "smooth" }); });
+    var upd = function () { if (w.classList.contains("flow")) { prev.disabled = next.disabled = false; return; } prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; };
+    prev.addEventListener("click", function () { if (w.classList.contains("flow") && row.scrollLeft < step()) row.scrollLeft += Number(w.dataset.loop); row.scrollBy({ left: -step(), behavior: "smooth" }); });
     next.addEventListener("click", function () { row.scrollBy({ left: step(), behavior: "smooth" }); });
     row.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
   });

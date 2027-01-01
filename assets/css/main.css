@@ -312,6 +312,7 @@ a.tile:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(1
 .qscroll .qgrid::-webkit-scrollbar{height:6px}.qscroll .qgrid::-webkit-scrollbar-thumb{background:var(--sky);border-radius:6px}
 .qscroll .qcard{flex:0 0 clamp(250px,78vw,340px);scroll-snap-align:start;display:flex;align-items:center;min-height:150px}
 .qscroll .qcard .q{width:100%}
+.qscroll.flow .qgrid{scroll-snap-type:none}
 .qnav{position:absolute;top:calc(50% - 22px);width:46px;height:46px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 20px rgba(18,50,56,.3);transition:transform .25s var(--ease),opacity .25s,background .25s;display:grid;place-items:center}
 .qnav:hover{background:var(--night);transform:scale(1.08)}
 .qnav.prev{left:-14px}.qnav.next{right:-14px}
@@ -414,3 +415,6 @@ a.tile:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(1
 @media (max-width:899px){.rpair{grid-template-columns:1fr;gap:3rem}}
 
 .parts h3{font-size:1.05rem;margin:1.4em 0 .4em}.parts h3:first-of-type{margin-top:.8em}
+
+/* Ana sayfa "Ramazan nedir?" görseli */
+.rb-art{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}

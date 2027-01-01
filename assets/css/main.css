@@ -23,8 +23,8 @@ p{margin:0 0 1em}
 .site-header.hide{transform:translateY(-100%)}
 .site-header .wrap{display:flex;align-items:center;gap:20px;min-height:var(--hh)}
 .logo{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--night);font:700 1.3rem var(--serif);margin:0}
-.logo .mark{width:34px;height:34px;color:var(--teal);transition:transform .8s var(--ease)}
-.logo:hover .mark{transform:rotate(90deg)}
+.logo .mark{width:46px;height:46px;color:var(--teal);transition:transform .4s var(--ease)}
+.logo:hover .mark{transform:scale(1.08)}
 #menu{display:flex;gap:0;margin-left:auto}
 #menu a{position:relative;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:600;padding:.45em .6em;border-radius:99px;white-space:nowrap;transition:color .25s}
 #menu a::after{content:"";position:absolute;left:.6em;right:.6em;bottom:.15em;height:2px;background:var(--clay);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -438,3 +438,23 @@ a.tile:hover,.tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(1
 .vorbit li{transform:rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1))}
 @media (max-width:480px){.vorbit{--r:31vw;width:calc(var(--r)*2 + 96px)}.vorbit li{width:96px;margin-left:-48px}.vorbit li{margin-top:-34px}.vo-ic{width:68px;height:68px}.vo-t{font-size:.72rem}}
 @media (prefers-reduced-motion:reduce){.vorbit li{animation:none}}
+
+/* Turkuaz ana renk */
+:root{--teal:#007a85;--night:#06525c;--deep:#043b43;--sky:#1fbac4;--light:#a4ebe8;--pale:#d8f8f5;--cream:#f4fcfb;--sand:#e6f6f4}
+
+/* Arka planlar: yıldız örgülü koyu üst bölüm, köşe fenerleri, açık bölümlerde çini deseni */
+.site-header{background:rgba(244,245,245,.95)!important}
+.hero{background:url(../img/zemin-yildiz.svg) 0 0/96px,radial-gradient(ellipse at 50% 55%,#14939a 0%,#0a6f7a 45%,#05464f 100%);color:#fff}
+.hero-bg{display:none}
+.hero-grid{padding-top:24px}
+.hero::before,.hero::after{content:"";position:absolute;top:var(--hh);width:clamp(64px,10vw,150px);aspect-ratio:320/360;background:url(../img/zemin-kose.svg) no-repeat top left/contain;pointer-events:none}
+.hero::before{left:0}.hero::after{right:0;transform:scaleX(-1)}
+.hero h1,.hero .display{color:#fff}
+.hero .eyebrow,.hero .slogan{color:#f2d68c}
+.hero .slogan-en,.hero .when{color:#dceefa}
+.hero .btn.light{background:#e5bd63;color:#10243a}.hero .btn.light:hover{background:#f6dfa0;color:#10243a}
+.hero .btn.ghost{border-color:#cfe4f2;color:#fff}.hero .btn.ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+.hero .reg-card{color:#123238}
+.hero .scroll{filter:invert(1);opacity:.6}
+.sec.tint{background:linear-gradient(rgba(244,253,252,.91),rgba(244,253,252,.91)),url(../img/zemin-cini.svg) 0 0/200px}
+@media (max-width:1180px){.hero::before,.hero::after{width:72px;opacity:.9}}
